@@ -1,0 +1,53 @@
+---
+interface SocialLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brand: string;
+  tagline: string;
+  socials: SocialLink[];
+  copyright: string;
+  year?: number;
+}
+
+const { brand, tagline, socials, copyright, year = new Date().getFullYear() } =
+  Astro.props;
+---
+
+<footer
+  class="bg-surface-container-lowest py-12 px-grid-margin border-t border-rosa-pastel"
+>
+  <div
+    class="max-w-container-max-width mx-auto flex flex-col items-center gap-8"
+  >
+    <div class="text-center">
+      <h4
+        class="font-headline text-headline-md text-headline-md font-bold text-on-surface mb-2"
+      >
+        {brand}
+      </h4>
+      <p class="text-on-surface-variant text-sm">{tagline}</p>
+    </div>
+
+    <nav class="flex gap-6" aria-label="Redes sociales">
+      {
+        socials.map((social) => (
+          <a
+            href={social.href}
+            class="text-on-surface-variant hover:text-primary transition-colors"
+          >
+            <span class="font-body text-label-md text-label-md">{social.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="text-center">
+      <p class="font-body text-sm text-on-surface-variant">
+        {copyright.replace("{year}", String(year))}
+      </p>
+    </div>
+  </div>
+</footer>

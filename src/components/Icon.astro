@@ -1,0 +1,26 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+  size?: "sm" | "md" | "lg" | "xl" | "3xl";
+}
+
+const { name, class: className = "", size } = Astro.props;
+
+const sizeClass = size
+  ? {
+      sm: "text-sm",
+      md: "text-base",
+      lg: "text-xl",
+      xl: "text-2xl",
+      "3xl": "text-3xl",
+    }[size]
+  : "";
+---
+
+<span
+  class:list={["material-symbols-outlined", sizeClass, className]}
+  aria-hidden="true"
+>
+  {name}
+</span>

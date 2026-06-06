@@ -1,0 +1,79 @@
+---
+import Button from "./Button.astro";
+
+interface Step {
+  number: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  badge: string;
+  title: string;
+  description: string;
+  steps: Step[];
+  ctaLabel: string;
+  ctaHref?: string;
+}
+
+const {
+  badge,
+  title,
+  description,
+  steps,
+  ctaLabel,
+  ctaHref = "#",
+} = Astro.props;
+---
+
+<section
+  id="auditoria"
+  class="px-grid-margin py-section-gap-mobile bg-primary-container/10"
+>
+  <div class="bg-white p-8 rounded-3xl border border-rosa-pastel shadow-sm">
+    <div class="flex flex-col gap-6">
+      <span
+        class="bg-turquesa text-white font-bold px-3 py-1 rounded-full text-xs self-start"
+      >
+        {badge}
+      </span>
+      <h3
+        class="font-headline text-headline-lg-mobile text-headline-lg-mobile"
+      >
+        {title}
+      </h3>
+      <p class="font-body text-body-md text-body-md text-on-surface-variant">
+        {description}
+      </p>
+
+      <ol class="flex flex-col gap-6 mt-4">
+        {
+          steps.map((step, index) => (
+            <li
+              class:list={[
+                "flex items-start gap-4",
+                index < steps.length - 1 ? "pb-4 border-b border-rosa-pastel/50" : "",
+              ]}
+            >
+              <span class="text-rosa-intenso font-headline font-bold text-headline-md shrink-0">
+                {step.number}
+              </span>
+              <div>
+                <h5 class="font-body text-label-md text-label-md text-on-surface">
+                  {step.title}
+                </h5>
+                <p class="text-sm text-on-surface-variant mt-1">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <Button variant="primary" size="lg" href={ctaHref} fullWidth class="mt-6">
+        {ctaLabel}
+      </Button>
+    </div>
+  </div>
+</section>

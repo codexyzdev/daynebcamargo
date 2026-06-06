@@ -1,0 +1,29 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref?: string;
+}
+
+const { title, description, ctaLabel, ctaHref = "#" } = Astro.props;
+---
+
+<section
+  id="cta-final"
+  class="px-grid-margin py-section-gap-mobile bg-rosa-intenso text-white text-center"
+>
+  <h2
+    class="font-headline text-headline-lg-mobile text-headline-lg-mobile mb-6"
+  >
+    {title}
+  </h2>
+  <p class="font-body text-body-md text-body-md mb-8 opacity-90">
+    {description}
+  </p>
+  <Button variant="white" size="lg" href={ctaHref}>
+    {ctaLabel}
+  </Button>
+</section>

@@ -1,0 +1,44 @@
+---
+import SectionTitle from "./SectionTitle.astro";
+
+interface Problem {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  title: string;
+  problems: Problem[];
+}
+
+const { title, problems } = Astro.props;
+---
+
+<section
+  id="problema"
+  class="px-grid-margin py-section-gap-mobile bg-surface-container-lowest"
+>
+  <div class="flex flex-col gap-12">
+    <SectionTitle title={title} withAccent as="h3" />
+
+    <div class="flex flex-col gap-6">
+      {
+        problems.map((problem) => (
+          <article class="p-6 bg-white border border-beige rounded-xl relative overflow-hidden group">
+            <div class="absolute left-0 top-0 h-full w-1.5 bg-turquesa" />
+            <span class="material-symbols-outlined text-rosa-intenso mb-4 block" aria-hidden="true">
+              {problem.icon}
+            </span>
+            <h4 class="font-headline text-headline-md text-headline-md mb-2">
+              {problem.title}
+            </h4>
+            <p class="font-body text-body-md text-body-md text-on-surface-variant">
+              {problem.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

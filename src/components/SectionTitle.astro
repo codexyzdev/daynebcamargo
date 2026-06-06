@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string;
+  withAccent?: boolean;
+  align?: "left" | "center";
+  as?: "h2" | "h3" | "h4";
+  class?: string;
+}
+
+const {
+  title,
+  withAccent = false,
+  align = "center",
+  as: Tag = "h3",
+  class: className = "",
+} = Astro.props;
+
+const alignment = align === "center" ? "text-center" : "text-left";
+const base =
+  "font-headline text-headline-md text-headline-md leading-tight";
+const accentMargin = align === "center" ? "mx-auto" : "";
+---
+
+<Tag class:list={[base, alignment, className]}>
+  {title}
+</Tag>
+
+{
+  withAccent && (
+    <div class:list={["h-1 w-20 bg-rosa-intenso rounded-full mt-2", accentMargin]} />
+  )
+}

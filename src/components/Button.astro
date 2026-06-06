@@ -1,0 +1,59 @@
+---
+interface Props {
+  variant?: "primary" | "secondary" | "white";
+  size?: "md" | "lg";
+  href?: string;
+  fullWidth?: boolean;
+  type?: "button" | "submit" | "reset";
+  class?: string;
+}
+
+const {
+  variant = "primary",
+  size = "md",
+  href,
+  fullWidth = false,
+  type = "button",
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center font-bold rounded-lg transition-all active:scale-95 text-center";
+
+const variants = {
+  primary:
+    "bg-rosa-intenso text-white hard-shadow-primary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#36bfbf]",
+  secondary:
+    "bg-transparent border-2 border-turquesa text-primary hover:bg-turquesa/10",
+  white:
+    "bg-white text-rosa-intenso hard-shadow-primary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_#36bfbf]",
+};
+
+const sizes = {
+  md: "py-3 px-6 text-base",
+  lg: "py-4 px-8 text-base",
+};
+
+const classes = [
+  base,
+  variants[variant],
+  sizes[size],
+  fullWidth ? "w-full" : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{
+  href ? (
+    <a href={href} class={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

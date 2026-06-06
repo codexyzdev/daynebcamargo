@@ -1,11 +1,145 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import TopNavBar from "../components/TopNavBar.astro";
+import Hero from "../components/Hero.astro";
+import ProblemSection from "../components/ProblemSection.astro";
+import AuditSection from "../components/AuditSection.astro";
+import BenefitsSection from "../components/BenefitsSection.astro";
+import FAQSection from "../components/FAQSection.astro";
+import FinalCTA from "../components/FinalCTA.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const heroData = {
+  eyebrow: "Narrativa para Cómics & Webtoons",
+  headlinePre: "Convierte tu idea en un cómic ",
+  headlineAccent: "producible",
+  headlinePost: " con estructura",
+  description:
+    "Ayudo a creadores y estudios a auditar sus guiones para garantizar ritmo, coherencia y éxito en plataformas digitales.",
+  ctaLabel: "Comienza tu Auditoría",
+  ctaHref: "#cta-final",
+  imageSrc:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCgmUW9dwrF2xbkDovtvOqHI0LPfav41wPfhIqeludPSwAFcblxnHuy26w7b9v53n_WMIU3UpXkyrJ4uYjBR_t8u4vtGbb9Ne1EEVwivAGHnAeqp9iF_XQLRwVEvK3Hrm1uNGbtqHXszwUp6Qj-E_NxKcuWrEegRQnb56AaFBw3C77VT5zxWDPVnypEiR-m6FqCrDBKkdlGfCn1G9amiGZRsV9I_-_2EpCFywO2bsTy5n8cvpmsJ8yw7AI0HCN6eh6wBKyvP7rlFqs",
+  imageAlt:
+    "Vista superior detallada y vibrante del escritorio de un escritor profesional con bocetos de cómics, páginas de guion y tabletas de dibujo modernas.",
+  badgeText: "+500 Guiones Auditados",
+};
+
+const problemData = {
+  title: "¿Tu historia se siente estancada?",
+  problems: [
+    {
+      icon: "auto_stories",
+      title: "Historias desordenadas",
+      description:
+        "Personajes que pierden el rumbo o tramas que no llegan a ningún punto concreto.",
+    },
+    {
+      icon: "speed",
+      title: "Falta de ritmo",
+      description:
+        "Lectores que abandonan en el capítulo 3 porque la acción no fluye correctamente.",
+    },
+    {
+      icon: "psychology_alt",
+      title: "Ideas bloqueadas",
+      description:
+        "Tienes el concepto, pero no sabes cómo transformarlo en una serie producible.",
+    },
+  ],
+};
+
+const auditData = {
+  badge: "SERVICIO PREMIUM",
+  title: "Auditoría Narrativa Integral",
+  description:
+    "Un diagnóstico profundo de 360° para tu proyecto de cómic o webtoon.",
+  steps: [
+    {
+      number: "01",
+      title: "Estructura Ósea",
+      description: "Revisión de escaleta y puntos de giro.",
+    },
+    {
+      number: "02",
+      title: "Psicología de Personaje",
+      description: "Arcos evolutivos y motivaciones claras.",
+    },
+    {
+      number: "03",
+      title: "Ritmo Visual (Pacing)",
+      description: "Adaptación al formato vertical y lectura fluida.",
+    },
+  ],
+  ctaLabel: "Ver planes de auditoría",
+  ctaHref: "#cta-final",
+};
+
+const benefitsData = {
+  title: "Por qué trabajar conmigo",
+  benefits: [
+    { icon: "verified", label: "Experiencia Real" },
+    { icon: "edit_note", label: "Método Propio" },
+    { icon: "schedule", label: "Entrega Veloz" },
+    { icon: "groups", label: "Soporte 1:1" },
+  ],
+  testimonialQuote:
+    "Dayneb no solo corrigió mi guion, me enseñó a pensar como un narrador visual. Mi serie pasó de 1k a 50k suscriptores.",
+  testimonialAuthor: "Alex G., Autor de Webtoons",
+};
+
+const faqData = {
+  title: "Preguntas Frecuentes",
+  questions: [
+    {
+      question: "¿Qué incluye la auditoría?",
+      answer:
+        "Incluye lectura de guion, reporte escrito detallado y una videollamada de 45 minutos para resolver dudas específicas.",
+    },
+    {
+      question: "¿Es para principiantes?",
+      answer:
+        "Sí, trabajo tanto con autores novatos como con estudios consolidados que buscan pulir sus producciones.",
+    },
+    {
+      question: "¿Cuánto tiempo tarda?",
+      answer:
+        "El tiempo promedio de entrega del reporte inicial es de 5 a 7 días hábiles tras recibir el material.",
+    },
+  ],
+};
+
+const finalCtaData = {
+  title: "¿Listo para subir de nivel?",
+  description:
+    "No dejes tu historia al azar. Construye una narrativa sólida hoy mismo.",
+  ctaLabel: "Agendar ahora",
+  ctaHref: "#",
+};
+
+const footerData = {
+  brand: "Dayneb Camargo",
+  tagline: "Narrativa para Cómics y Webtoons.",
+  socials: [
+    { label: "Instagram", href: "#" },
+    { label: "LinkedIn", href: "#" },
+    { label: "Email", href: "#" },
+  ],
+  copyright: "© {year} Dayneb Camargo. Todos los derechos reservados.",
+};
 ---
 
 <Layout>
-	<Welcome />
+  <TopNavBar />
+
+  <main class="pt-16">
+    <Hero {...heroData} />
+    <ProblemSection {...problemData} />
+    <AuditSection {...auditData} />
+    <BenefitsSection {...benefitsData} />
+    <FAQSection {...faqData} />
+    <FinalCTA {...finalCtaData} />
+  </main>
+
+  <SiteFooter {...footerData} />
 </Layout>
