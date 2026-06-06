@@ -33,34 +33,9 @@ const {
   class="px-grid-margin pt-12 pb-section-gap-mobile bg-gradient-to-b from-surface to-surface-container-low"
 >
   <div class="flex flex-col gap-8">
-    <div class="flex flex-col gap-4 text-center">
-      <span
-        class="font-body text-label-md text-label-md text-primary uppercase tracking-widest animate-on-scroll stagger-1"
-      >
-        {eyebrow}
-      </span>
-      <h2
-        class="font-headline text-headline-lg-mobile text-headline-lg-mobile text-on-surface animate-on-scroll stagger-2"
-      >
-        {headlinePre}
-        <span class="text-primary italic">{headlineAccent}</span>
-        {headlinePost}
-      </h2>
-      <p
-        class="font-body text-body-md text-body-md text-on-surface-variant max-w-sm mx-auto animate-on-scroll stagger-3"
-      >
-        {description}
-      </p>
-      <div class="pt-4 animate-on-scroll stagger-4">
-        <Button variant="primary" size="lg" href={ctaHref} fullWidth>
-          {ctaLabel}
-        </Button>
-      </div>
-    </div>
-
-    <div class="flex justify-center animate-scale-in stagger-5">
+    <div class="flex justify-center animate-on-scroll stagger-1">
       <div
-        class="w-40 h-40 rounded-full overflow-hidden border-4 border-turquesa hard-shadow-primary"
+        class="w-32 h-32 rounded-full overflow-hidden border-4 border-turquesa hard-shadow-primary"
       >
         <img
           src="/dayneb.webp"
@@ -70,7 +45,33 @@ const {
         />
       </div>
     </div>
-    <div class="relative mt-8 animate-scale-in stagger-5">
+
+    <div class="flex flex-col gap-4 text-center">
+      <span
+        class="font-body text-label-md text-label-md text-primary uppercase tracking-widest animate-on-scroll stagger-2"
+      >
+        {eyebrow}
+      </span>
+      <h2
+        class="font-headline text-headline-lg-mobile text-headline-lg-mobile text-on-surface animate-on-scroll stagger-3"
+      >
+        {headlinePre}
+        <span class="text-primary italic">{headlineAccent}</span>
+        {headlinePost}
+      </h2>
+      <p
+        class="font-body text-body-md text-body-md text-on-surface-variant max-w-sm mx-auto animate-on-scroll stagger-4"
+      >
+        {description}
+      </p>
+      <div class="pt-4 animate-on-scroll stagger-5">
+        <Button variant="primary" size="lg" href={ctaHref} fullWidth>
+          {ctaLabel}
+        </Button>
+      </div>
+    </div>
+
+    <div class="relative mt-4 animate-scale-in">
       <div
         class="rounded-2xl overflow-hidden border border-beige bg-white hard-shadow-secondary rotate-2 aspect-[4/3]"
       >
