@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dayneb Camargo | Auditoría Narrativa para Cómics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hard-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #36BFBF;
+        }
+        .hard-shadow-secondary {
+            box-shadow: 4px 4px 0px 0px #F272AE;
+        }
+        .active-pill {
+            border-bottom: 2px solid #a3336d;
+        }
+        /* Mobile menu animation */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(-100%);
+        }
+        #mobile-menu.active {
+            transform: translateY(0);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#ffd8e5",
+                      "on-surface-variant": "#554248",
+                      "on-primary-fixed": "#3d0023",
+                      "surface-tint": "#a3336d",
+                      "on-surface": "#1a1c1c",
+                      "inverse-on-surface": "#f1f1f1",
+                      "tertiary-container": "#b59a66",
+                      "primary": "#a3336d",
+                      "tertiary-fixed-dim": "#e0c38b",
+                      "on-background": "#1a1c1c",
+                      "surface-dim": "#dadada",
+                      "outline-variant": "#dac0c8",
+                      "outline": "#877179",
+                      "on-tertiary-container": "#443207",
+                      "on-primary-container": "#6c0041",
+                      "surface-container-highest": "#e2e2e2",
+                      "inverse-surface": "#2f3131",
+                      "background": "#f9f9f9",
+                      "on-secondary-fixed-variant": "#004f50",
+                      "inverse-primary": "#ffb0cf",
+                      "secondary-container": "#78f6f5",
+                      "primary-fixed-dim": "#ffb0cf",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#78f6f5",
+                      "on-primary": "#ffffff",
+                      "surface": "#f9f9f9",
+                      "secondary-fixed-dim": "#58d9d9",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#007070",
+                      "surface-variant": "#e2e2e2",
+                      "tertiary": "#715b2d",
+                      "surface-container-low": "#f3f3f3",
+                      "surface-container-high": "#e8e8e8",
+                      "on-tertiary-fixed": "#261a00",
+                      "on-primary-fixed-variant": "#851854",
+                      "tertiary-fixed": "#fddfa5",
+                      "primary-container": "#f272ae",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#002020",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#584418",
+                      "surface-bright": "#f9f9f9",
+                      "secondary": "#006a6a",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#eeeeee",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "rosa-pastel": "#F2A0C6",
+                      "rosa-intenso": "#F272AE",
+                      "turquesa": "#36BFBF",
+                      "beige": "#F2D49B"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap-desktop": "120px",
+                      "grid-margin": "24px",
+                      "container-max-width": "1280px",
+                      "section-gap-mobile": "64px",
+                      "grid-gutter": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Bricolage Grotesque"],
+                      "headline-lg-mobile": ["Bricolage Grotesque"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Bricolage Grotesque"],
+                      "display": ["Bricolage Grotesque"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-rosa-pastel">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 h-16">
+<div class="flex justify-between items-center px-4 h-full max-w-container-max-width mx-auto">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Dayneb Camargo</h1>
+<div class="flex items-center gap-4">
+<button class="p-2 text-primary focus:outline-none" id="menu-toggle">
+<span class="material-symbols-outlined" id="menu-icon">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Dropdown -->
+<div class="absolute top-16 left-0 w-full bg-surface border-b border-outline-variant shadow-lg z-40 overflow-hidden" id="mobile-menu">
+<div class="flex flex-col p-6 gap-6">
+<a class="font-label-md text-label-md text-primary font-bold" href="#">Inicio</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Auditoría</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contacto</a>
+<button class="w-full bg-rosa-intenso text-white font-bold py-3 px-6 rounded-lg hard-shadow-primary transition-all active:scale-95">
+                    Agendar Cita
+                </button>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="px-grid-margin pt-12 pb-section-gap-mobile bg-gradient-to-b from-surface to-surface-container-low">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-4 text-center">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">Narrativa para Cómics &amp; Webtoons</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Convierte tu idea en un cómic <span class="text-primary italic">producible</span> con estructura</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mx-auto">
+                        Ayudo a creadores y estudios a auditar sus guiones para garantizar ritmo, coherencia y éxito en plataformas digitales.
+                    </p>
+<div class="pt-4">
+<button class="bg-rosa-intenso text-white font-bold py-4 px-8 rounded-lg hard-shadow-primary text-body-md w-full">
+                            Comienza tu Auditoría
+                        </button>
+</div>
+</div>
+<div class="relative mt-8">
+<div class="rounded-2xl overflow-hidden border border-beige bg-white hard-shadow-secondary rotate-2 aspect-[4/3]">
+<img alt="Proceso creativo" class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" data-alt="A detailed, vibrant top-down view of a professional writer's desk filled with colorful comic book sketches, detailed script pages, and modern drawing tablets. The lighting is warm and artistic, using a palette of soft pinks, turquoises, and off-whites to create a creative and professional workspace atmosphere. The aesthetic is clean yet creatively busy, reflecting the intersection of narrative structure and visual art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgmUW9dwrF2xbkDovtvOqHI0LPfav41wPfhIqeludPSwAFcblxnHuy26w7b9v53n_WMIU3UpXkyrJ4uYjBR_t8u4vtGbb9Ne1EEVwivAGHnAeqp9iF_XQLRwVEvK3Hrm1uNGbtqHXszwUp6Qj-E_NxKcuWrEegRQnb56AaFBw3C77VT5zxWDPVnypEiR-m6FqCrDBKkdlGfCn1G9amiGZRsV9I_-_2EpCFywO2bsTy5n8cvpmsJ8yw7AI0HCN6eh6wBKyvP7rlFqs"/>
+</div>
+<div class="absolute -bottom-6 -left-4 bg-secondary-container text-on-secondary-container p-4 rounded-xl border border-secondary font-bold text-label-md -rotate-3 hard-shadow-primary">
+                        +500 Guiones Auditados
+                    </div>
+</div>
+</div>
+</section>
+<!-- Problema Section -->
+<section class="px-grid-margin py-section-gap-mobile bg-surface-container-lowest">
+<div class="flex flex-col gap-12">
+<div class="text-center">
+<h3 class="font-headline-md text-headline-md mb-2">¿Tu historia se siente estancada?</h3>
+<div class="h-1 w-20 bg-rosa-intenso mx-auto rounded-full"></div>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Problem Card 1 -->
+<div class="p-6 bg-white border border-beige rounded-xl relative overflow-hidden group">
+<div class="absolute left-0 top-0 h-full w-1.5 bg-turquesa"></div>
+<span class="material-symbols-outlined text-rosa-intenso mb-4" data-icon="auto_stories">auto_stories</span>
+<h4 class="font-headline-md text-headline-md mb-2">Historias desordenadas</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Personajes que pierden el rumbo o tramas que no llegan a ningún punto concreto.</p>
+</div>
+<!-- Problem Card 2 -->
+<div class="p-6 bg-white border border-beige rounded-xl relative overflow-hidden group">
+<div class="absolute left-0 top-0 h-full w-1.5 bg-turquesa"></div>
+<span class="material-symbols-outlined text-rosa-intenso mb-4" data-icon="speed">speed</span>
+<h4 class="font-headline-md text-headline-md mb-2">Falta de ritmo</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Lectores que abandonan en el capítulo 3 porque la acción no fluye correctamente.</p>
+</div>
+<!-- Problem Card 3 -->
+<div class="p-6 bg-white border border-beige rounded-xl relative overflow-hidden group">
+<div class="absolute left-0 top-0 h-full w-1.5 bg-turquesa"></div>
+<span class="material-symbols-outlined text-rosa-intenso mb-4" data-icon="psychology_alt">psychology_alt</span>
+<h4 class="font-headline-md text-headline-md mb-2">Ideas bloqueadas</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Tienes el concepto, pero no sabes cómo transformarlo en una serie producible.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Auditoría Narrativa Section -->
+<section class="px-grid-margin py-section-gap-mobile bg-primary-container/10">
+<div class="bg-white p-8 rounded-3xl border border-rosa-pastel shadow-sm">
+<div class="flex flex-col gap-6">
+<span class="bg-turquesa text-white font-bold px-3 py-1 rounded-full text-xs self-start">SERVICIO PREMIUM</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile">Auditoría Narrativa Integral</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Un diagnóstico profundo de 360° para tu proyecto de cómic o webtoon.</p>
+<div class="flex flex-col gap-6 mt-4">
+<div class="flex items-start gap-4 pb-4 border-b border-rosa-pastel/50">
+<span class="text-rosa-intenso font-bold text-headline-md">01</span>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface">Estructura Ósea</h5>
+<p class="text-sm text-on-surface-variant">Revisión de escaleta y puntos de giro.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 pb-4 border-b border-rosa-pastel/50">
+<span class="text-rosa-intenso font-bold text-headline-md">02</span>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface">Psicología de Personaje</h5>
+<p class="text-sm text-on-surface-variant">Arcos evolutivos y motivaciones claras.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="text-rosa-intenso font-bold text-headline-md">03</span>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface">Ritmo Visual (Pacing)</h5>
+<p class="text-sm text-on-surface-variant">Adaptación al formato vertical y lectura fluida.</p>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-4 bg-rosa-intenso text-white font-bold rounded-xl hard-shadow-primary transition-transform active:scale-95">
+                        Ver planes de auditoría
+                    </button>
+</div>
+</div>
+</section>
+<!-- Beneficios y Autoridad -->
+<section class="px-grid-margin py-section-gap-mobile text-center">
+<h3 class="font-headline-md text-headline-md mb-12">Por qué trabajar conmigo</h3>
+<div class="grid grid-cols-2 gap-x-4 gap-y-10">
+<div class="flex flex-col items-center gap-3">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="verified">verified</span>
+</div>
+<h6 class="font-label-md text-label-md">Experiencia Real</h6>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="edit_note">edit_note</span>
+</div>
+<h6 class="font-label-md text-label-md">Método Propio</h6>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="schedule">schedule</span>
+</div>
+<h6 class="font-label-md text-label-md">Entrega Veloz</h6>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="groups">groups</span>
+</div>
+<h6 class="font-label-md text-label-md">Soporte 1:1</h6>
+</div>
+</div>
+<div class="mt-16 p-6 rounded-2xl bg-beige/30 border-2 border-dashed border-beige">
+<p class="font-body-md text-body-md italic text-on-surface-variant">
+                    "Dayneb no solo corrigió mi guion, me enseñó a pensar como un narrador visual. Mi serie pasó de 1k a 50k suscriptores."
+                </p>
+<div class="mt-4 font-bold text-label-md">— Alex G., Autor de Webtoons</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="px-grid-margin py-section-gap-mobile bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md mb-8 text-center">Preguntas Frecuentes</h3>
+<div class="flex flex-col gap-4">
+<details class="group bg-white rounded-xl border border-outline-variant overflow-hidden">
+<summary class="flex justify-between items-center p-5 cursor-pointer list-none">
+<span class="font-label-md text-label-md">¿Qué incluye la auditoría?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-5 pt-0 text-on-surface-variant font-body-md text-sm">
+                        Incluye lectura de guion, reporte escrito detallado y una videollamada de 45 minutos para resolver dudas específicas.
+                    </div>
+</details>
+<details class="group bg-white rounded-xl border border-outline-variant overflow-hidden">
+<summary class="flex justify-between items-center p-5 cursor-pointer list-none">
+<span class="font-label-md text-label-md">¿Es para principiantes?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-5 pt-0 text-on-surface-variant font-body-md text-sm">
+                        Sí, trabajo tanto con autores novatos como con estudios consolidados que buscan pulir sus producciones.
+                    </div>
+</details>
+<details class="group bg-white rounded-xl border border-outline-variant overflow-hidden">
+<summary class="flex justify-between items-center p-5 cursor-pointer list-none">
+<span class="font-label-md text-label-md">¿Cuánto tiempo tarda?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="p-5 pt-0 text-on-surface-variant font-body-md text-sm">
+                        El tiempo promedio de entrega del reporte inicial es de 5 a 7 días hábiles tras recibir el material.
+                    </div>
+</details>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="px-grid-margin py-section-gap-mobile bg-rosa-intenso text-white text-center">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-6">¿Listo para subir de nivel?</h2>
+<p class="font-body-md text-body-md mb-8 opacity-90">No dejes tu historia al azar. Construye una narrativa sólida hoy mismo.</p>
+<button class="bg-white text-rosa-intenso font-bold py-4 px-10 rounded-full hard-shadow-primary text-body-md active:scale-95 transition-transform">
+                Agendar ahora
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-12 px-grid-margin border-t border-rosa-pastel">
+<div class="max-w-container-max-width mx-auto flex flex-col items-center gap-8">
+<div class="text-center">
+<h4 class="font-headline-md text-headline-md font-bold text-on-surface mb-2">Dayneb Camargo</h4>
+<p class="text-on-surface-variant text-sm">Narrativa para Cómics y Webtoons.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="font-label-md text-label-md">Instagram</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="font-label-md text-label-md">LinkedIn</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="font-label-md text-label-md">Email</span>
+</a>
+</div>
+<div class="text-center">
+<p class="font-body-md text-sm text-on-surface-variant">© 2024 Dayneb Camargo. Todos los derechos reservados.</p>
+</div>
+</div>
+</footer>
+<script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuToggle.addEventListener('click', () => {
+            const isActive = mobileMenu.classList.toggle('active');
+            menuIcon.textContent = isActive ? 'close' : 'menu';
+        });
+
+        // Close menu when clicking links
+        mobileMenu.querySelectorAll('a, button').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuIcon.textContent = 'menu';
+            });
+        });
+    </script>
+</body></html>
