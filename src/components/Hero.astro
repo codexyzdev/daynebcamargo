@@ -30,53 +30,50 @@ const {
 
 <section
   id="hero"
-  class="px-grid-margin pt-12 pb-section-gap-mobile bg-gradient-to-b from-surface to-surface-container-low lg:pt-20"
+  class="px-grid-margin pt-12 pb-section-gap-mobile bg-gradient-to-b from-surface to-surface-container-low"
 >
-  <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-12 lg:max-w-container-max-width lg:mx-auto">
-
-    <div class="flex flex-col gap-8 lg:flex-1 lg:order-2">
-      <div class="flex justify-center animate-on-scroll stagger-1 lg:justify-start lg:w-40 lg:h-40">
-        <div
-          class="w-32 h-32 rounded-full overflow-hidden border-4 border-turquesa hard-shadow-primary bg-white lg:w-40 lg:h-40"
-        >
-          <img
-            src="/dayneb.webp"
-            alt="Dayneb Camargo"
-            class="w-full h-full object-cover"
-            loading="eager"
-          />
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-4 text-center lg:text-left">
-        <span
-          class="font-body text-label-md text-label-md text-primary uppercase tracking-widest animate-on-scroll stagger-2"
-        >
-          {eyebrow}
-        </span>
-        <h2
-          class="font-headline text-headline-lg-mobile text-headline-lg-mobile text-on-surface animate-on-scroll stagger-3 lg:text-headline-lg"
-        >
-          {headlinePre}
-          <span class="text-primary italic">{headlineAccent}</span>
-          {headlinePost}
-        </h2>
-        <p
-          class="font-body text-body-md text-body-md text-on-surface-variant max-w-sm mx-auto lg:mx-0 lg:max-w-md animate-on-scroll stagger-4"
-        >
-          {description}
-        </p>
-        <div class="pt-4 animate-on-scroll stagger-5 lg:pt-6">
-          <Button variant="primary" size="lg" href={ctaHref}>
-            {ctaLabel}
-          </Button>
-        </div>
+  <div class="flex flex-col gap-8">
+    <div class="flex justify-center animate-on-scroll stagger-1">
+      <div
+        class="w-32 h-32 rounded-full overflow-hidden border-4 border-turquesa hard-shadow-primary bg-white"
+      >
+        <img
+          src="/dayneb.webp"
+          alt="Dayneb Camargo"
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
       </div>
     </div>
 
-    <div class="relative mt-4 animate-scale-in lg:order-1 lg:flex-1 lg:mt-0">
+    <div class="flex flex-col gap-4 text-center">
+      <span
+        class="font-body text-label-md text-label-md text-primary uppercase tracking-widest animate-on-scroll stagger-2"
+      >
+        {eyebrow}
+      </span>
+      <h2
+        class="font-headline text-headline-lg-mobile text-headline-lg-mobile text-on-surface animate-on-scroll stagger-3"
+      >
+        {headlinePre}
+        <span class="text-primary italic">{headlineAccent}</span>
+        {headlinePost}
+      </h2>
+      <p
+        class="font-body text-body-md text-body-md text-on-surface-variant max-w-sm mx-auto animate-on-scroll stagger-4"
+      >
+        {description}
+      </p>
+      <div class="pt-4 animate-on-scroll stagger-5">
+        <Button variant="primary" size="lg" href={ctaHref} fullWidth>
+          {ctaLabel}
+        </Button>
+      </div>
+    </div>
+
+    <div class="relative mt-4 animate-scale-in">
       <div
-        class="rounded-2xl overflow-hidden border border-beige bg-white hard-shadow-secondary rotate-2 aspect-[4/3] lg:rotate-0 lg:aspect-[3/2]"
+        class="rounded-2xl overflow-hidden border border-beige bg-white hard-shadow-secondary rotate-2 aspect-[4/3]"
       >
         <img
           src={imageSrc}
@@ -86,7 +83,7 @@ const {
         />
       </div>
       <div
-        class="absolute -bottom-6 -left-4 bg-secondary-container text-on-secondary-container p-4 rounded-xl border border-secondary font-bold text-label-md -rotate-3 hard-shadow-primary lg:-bottom-8 lg:-left-6 lg:p-6"
+        class="absolute -bottom-6 -left-4 bg-secondary-container text-on-secondary-container p-4 rounded-xl border border-secondary font-bold text-label-md -rotate-3 hard-shadow-primary"
       >
         {badgeText}
       </div>
