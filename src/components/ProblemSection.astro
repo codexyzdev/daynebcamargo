@@ -20,12 +20,12 @@ const { title, problems } = Astro.props;
   class="px-grid-margin py-section-gap-mobile bg-surface-container-lowest"
 >
   <div class="flex flex-col gap-12">
-    <SectionTitle title={title} withAccent as="h3" />
+    <SectionTitle title={title} withAccent as="h3" class="animate-on-scroll" />
 
     <div class="flex flex-col gap-6">
       {
-        problems.map((problem) => (
-          <article class="p-6 bg-white border border-beige rounded-xl relative overflow-hidden group">
+        problems.map((problem, index) => (
+          <article class="p-6 bg-white border border-beige rounded-xl relative overflow-hidden group animate-on-scroll" style={`animation-delay: ${index * 0.15}s`}>
             <div class="absolute left-0 top-0 h-full w-1.5 bg-turquesa" />
             <span class="material-symbols-outlined text-rosa-intenso mb-4 block" aria-hidden="true">
               {problem.icon}

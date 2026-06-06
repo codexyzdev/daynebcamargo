@@ -20,12 +20,12 @@ const { title, benefits, testimonialQuote, testimonialAuthor } = Astro.props;
   id="beneficios"
   class="px-grid-margin py-section-gap-mobile text-center"
 >
-  <SectionTitle title={title} as="h3" class="mb-12" />
+  <SectionTitle title={title} as="h3" class="mb-12 animate-on-scroll" />
 
   <div class="grid grid-cols-2 gap-x-4 gap-y-10">
     {
-      benefits.map((benefit) => (
-        <div class="flex flex-col items-center gap-3">
+      benefits.map((benefit, index) => (
+        <div class="flex flex-col items-center gap-3 animate-on-scroll" style={`animation-delay: ${index * 0.1}s`}>
           <div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center text-primary">
             <span class="material-symbols-outlined text-3xl" aria-hidden="true">
               {benefit.icon}
@@ -38,7 +38,7 @@ const { title, benefits, testimonialQuote, testimonialAuthor } = Astro.props;
   </div>
 
   <figure
-    class="mt-16 p-6 rounded-2xl bg-beige/30 border-2 border-dashed border-beige text-left"
+    class="mt-16 p-6 rounded-2xl bg-beige/30 border-2 border-dashed border-beige text-left animate-scale-in"
   >
     <blockquote>
       <p

@@ -35,30 +35,30 @@ const {
   <div class="flex flex-col gap-8">
     <div class="flex flex-col gap-4 text-center">
       <span
-        class="font-body text-label-md text-label-md text-primary uppercase tracking-widest"
+        class="font-body text-label-md text-label-md text-primary uppercase tracking-widest animate-on-scroll stagger-1"
       >
         {eyebrow}
       </span>
       <h2
-        class="font-headline text-headline-lg-mobile text-headline-lg-mobile text-on-surface"
+        class="font-headline text-headline-lg-mobile text-headline-lg-mobile text-on-surface animate-on-scroll stagger-2"
       >
         {headlinePre}
         <span class="text-primary italic">{headlineAccent}</span>
         {headlinePost}
       </h2>
       <p
-        class="font-body text-body-md text-body-md text-on-surface-variant max-w-sm mx-auto"
+        class="font-body text-body-md text-body-md text-on-surface-variant max-w-sm mx-auto animate-on-scroll stagger-3"
       >
         {description}
       </p>
-      <div class="pt-4">
+      <div class="pt-4 animate-on-scroll stagger-4">
         <Button variant="primary" size="lg" href={ctaHref} fullWidth>
           {ctaLabel}
         </Button>
       </div>
     </div>
 
-    <div class="relative mt-8">
+    <div class="relative mt-8 animate-scale-in stagger-5">
       <div
         class="rounded-2xl overflow-hidden border border-beige bg-white hard-shadow-secondary rotate-2 aspect-[4/3]"
       >

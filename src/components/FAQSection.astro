@@ -16,9 +16,13 @@ const { title, questions } = Astro.props;
 ---
 
 <section id="faq" class="px-grid-margin py-section-gap-mobile bg-surface-container-low">
-  <SectionTitle title={title} as="h3" class="mb-8" />
+  <SectionTitle title={title} as="h3" class="mb-8 animate-on-scroll" />
 
   <div class="flex flex-col gap-4">
-    {questions.map((q) => <FAQItem question={q.question}>{q.answer}</FAQItem>)}
+    {questions.map((q, index) => (
+      <div class="animate-on-scroll" style={`animation-delay: ${index * 0.1}s`}>
+        <FAQItem question={q.question}>{q.answer}</FAQItem>
+      </div>
+    ))}
   </div>
 </section>

@@ -16,14 +16,14 @@ const { title, description, ctaLabel, ctaHref = "#" } = Astro.props;
   class="px-grid-margin py-section-gap-mobile bg-rosa-intenso text-white text-center"
 >
   <h2
-    class="font-headline text-headline-lg-mobile text-headline-lg-mobile mb-6"
+    class="font-headline text-headline-lg-mobile text-headline-lg-mobile mb-6 animate-on-scroll"
   >
     {title}
   </h2>
-  <p class="font-body text-body-md text-body-md mb-8 opacity-90">
+  <p class="font-body text-body-md text-body-md mb-8 opacity-90 animate-on-scroll stagger-1">
     {description}
   </p>
-  <Button variant="white" size="lg" href={ctaHref}>
+  <Button variant="white" size="lg" href={ctaHref} class="animate-scale-in stagger-2">
     {ctaLabel}
   </Button>
 </section>

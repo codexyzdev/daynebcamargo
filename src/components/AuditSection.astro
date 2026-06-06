@@ -30,19 +30,19 @@ const {
   id="auditoria"
   class="px-grid-margin py-section-gap-mobile bg-primary-container/10"
 >
-  <div class="bg-white p-8 rounded-3xl border border-rosa-pastel shadow-sm">
+  <div class="bg-white p-8 rounded-3xl border border-rosa-pastel shadow-sm animate-on-scroll">
     <div class="flex flex-col gap-6">
       <span
-        class="bg-turquesa text-white font-bold px-3 py-1 rounded-full text-xs self-start"
+        class="bg-turquesa text-white font-bold px-3 py-1 rounded-full text-xs self-start animate-slide-left"
       >
         {badge}
       </span>
       <h3
-        class="font-headline text-headline-lg-mobile text-headline-lg-mobile"
+        class="font-headline text-headline-lg-mobile text-headline-lg-mobile animate-on-scroll stagger-1"
       >
         {title}
       </h3>
-      <p class="font-body text-body-md text-body-md text-on-surface-variant">
+      <p class="font-body text-body-md text-body-md text-on-surface-variant animate-on-scroll stagger-2">
         {description}
       </p>
 
@@ -51,9 +51,9 @@ const {
           steps.map((step, index) => (
             <li
               class:list={[
-                "flex items-start gap-4",
-                index < steps.length - 1 ? "pb-4 border-b border-rosa-pastel/50" : "",
-              ]}
+                "flex items-start gap-4 animate-on-scroll",
+ ]}
+              style={`animation-delay: ${0.3 + index * 0.15}s`}
             >
               <span class="text-rosa-intenso font-headline font-bold text-headline-md shrink-0">
                 {step.number}
@@ -71,7 +71,7 @@ const {
         }
       </ol>
 
-      <Button variant="primary" size="lg" href={ctaHref} fullWidth class="mt-6">
+      <Button variant="primary" size="lg" href={ctaHref} fullWidth class="mt-6 animate-on-scroll stagger-5">
         {ctaLabel}
       </Button>
     </div>
